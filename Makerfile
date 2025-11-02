@@ -1,0 +1,10 @@
+build:
+	go build -o bin/pm ./cmd/pm
+
+run-create:
+	go run ./cmd/pm create ./examples/packet.json --out ./dist
+
+run-update:
+	go run ./cmd/pm update ./examples/packages.json --out ./out \
+	  --ssh-host 127.0.0.1:22 --ssh-user user --ssh-key ~/.ssh/id_rsa \
+	  --remote-dir /var/pm
